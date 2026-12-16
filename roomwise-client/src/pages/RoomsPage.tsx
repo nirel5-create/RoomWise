@@ -6,7 +6,7 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import ConfirmDialog from "../components/shared/ConfirmDialog";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { deleteRoom, getRooms } from "../api/roomsApi";
+import { ApiError, deleteRoom, getRooms } from "../api/roomsApi";
 import type { Room } from "../types";
 
 export default function RoomsPage() {
@@ -28,6 +28,13 @@ export default function RoomsPage() {
         onSettled: () => setRoomToDelete(null),
     });
 
+    // Pick a translated message by HTTP status, not by the server's English text
+    const getDeleteErrorKey = (error: Error) => {
+        if (error instanceof ApiError && error.status === 409) return "roomHasBookings";
+        if (error instanceof ApiError && error.status === 404) return "roomNotFound";
+        return "deleteRoomError";
+    };
+
     return (
         <div className="min-h-screen bg-zinc-50 text-zinc-900">
             <Header>
@@ -48,9 +55,11 @@ export default function RoomsPage() {
 
                 {isLoading && <p>{t("loadingRooms")}</p>}
                 {isError && <p>{t("loadRoomsError")}</p>}
-                {deleteMutation.isError && <p className="text-red-600">{deleteMutation.error.message}</p>}
                 {data && <RoomsTable rooms={data} onDelete={setRoomToDelete} />}
 
+                {deleteMutation.isError && (
+                    <p className="mt-4 text-red-600">{t(getDeleteErrorKey(deleteMutation.error))}</p>
+                )}
             </main>
 
             {roomToDelete && (

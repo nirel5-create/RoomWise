@@ -48,6 +48,9 @@
   "loadRoomsError": "לא הצלחנו לטעון את החדרים. נסו שוב מאוחר יותר.",
   "loadingRoom": "טוען חדר...",
   "loadRoomError": "לא הצלחנו לטעון את החדר.",
+  "roomHasBookings": "לא ניתן למחוק חדר בעל הזמנות.",
+  "roomNotFound": "החדר לא נמצא.",
+  "deleteRoomError": "מחיקת החדר נכשלה. נסו שוב בעוד כמה רגעים.",
   "roomTypes": {
     "Computers": "חדר מחשבים",
     "Gym": "אולם ספורט",

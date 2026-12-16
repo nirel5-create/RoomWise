@@ -2,10 +2,19 @@ import type { Room } from "../types";
 
 const BASE_URL = "https://localhost:7161/api/Rooms";
 
+export class ApiError extends Error {
+    status: number;
+
+    constructor(status: number, message: string) {
+        super(message);
+        this.status = status;
+    }
+}
+
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
     const response = await fetch(url, options);
     if (!response.ok)
-        throw new Error(await response.text());
+        throw new ApiError(response.status, await response.text());
 
     // 204 No Content has no body to parse
     if (response.status === 204)

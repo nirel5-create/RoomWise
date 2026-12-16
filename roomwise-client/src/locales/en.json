@@ -48,6 +48,9 @@
   "loadRoomsError": "Couldn't load rooms. Please try again later.",
   "loadingRoom": "Loading room...",
   "loadRoomError": "Couldn't load the room.",
+  "roomHasBookings": "Rooms with bookings can't be deleted.",
+  "roomNotFound": "Room not found.",
+  "deleteRoomError": "The room couldn't be deleted. Please try again in a few moments.",
   "roomTypes": {
     "Computers": "Computer lab",
     "Gym": "Gym",
