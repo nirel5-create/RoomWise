@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Heebo", sans-serif;
+  --animate-fade-in-up: fade-in-up 0.5s ease-out both;
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+html {
+  font-size: 110%;
+}
+@layer components {
+    .form-field > input,
+    .form-field > select {
+        @apply rounded-lg border border-zinc-300 bg-white px-3 py-2.5 font-medium outline-none transition focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600;
+    }
+}
