@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\RoomWise.DAL\RoomWise.DAL.csproj" />
     <ProjectReference Include="..\RoomWise.DTO\RoomWise.DTO.csproj" />
     <ProjectReference Include="..\RoomWise.Entities\RoomWise.Entities.csproj" />

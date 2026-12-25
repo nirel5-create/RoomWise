@@ -6,36 +6,21 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AutoMapper;
 
 namespace RoomWise.BL
 {
     public class RoomBL:ICRUD<RoomDTO>
     {
-        private RoomDTO Convert (Room room)
+        private static readonly IMapper _mapper = new MapperConfiguration(cfg =>
         {
-            return new RoomDTO
-            {
-                RoomId = room.Id,
-                Capacity = room.Capacity,
-                RoomName = room.RoomName,
-                RoomType = (RoomTypeDTO)room.RoomType,
-                Floor = room.Floor,
-            };
-        }
-        private Room Convert (RoomDTO room)
-        {
-            return new Room
-            {
-                Id = room.RoomId,
-                Capacity = room.Capacity,
-                RoomName = room.RoomName,
-                RoomType = (RoomType)room.RoomType,
-                Floor = room.Floor,
-            };
-        }
+            cfg.CreateMap<Room, RoomDTO>()
+                .ForMember(dest => dest.RoomId, opt => opt.MapFrom(src => src.Id))
+                .ReverseMap();
+        }).CreateMapper();
         public OperationResult AddNew(RoomDTO dto)
         {
-            Room entity = Convert(dto);
+            Room entity = _mapper.Map<Room>(dto);
 
             if (!IsValid(entity))
                 return OperationResult.Invalid;
@@ -63,22 +48,18 @@ namespace RoomWise.BL
         {
             RoomDAL roomDAL = new RoomDAL();
             Room room = roomDAL.Get(id);
-            if (room == null)
-            {
-                return null;
-            }
-            return Convert(room);
+            return _mapper.Map<RoomDTO>(room);
         }
 
         public List<RoomDTO> GetAll()
         {
             RoomDAL roomDAL = new RoomDAL();
-            return roomDAL.GetAll().Select((room) => Convert(room)).ToList();
+            return _mapper.Map<List<RoomDTO>>(roomDAL.GetAll());
         }
 
         public OperationResult Update(RoomDTO dto)
         {
-            Room entity = Convert(dto);
+            Room entity =_mapper.Map<Room>(dto);
             if (!IsValid(entity))
             {
                 return OperationResult.Invalid;
@@ -106,7 +87,7 @@ namespace RoomWise.BL
         public List<RoomDTO> GetByMinCapacity(int minCapacity)
         {
             RoomDAL roomDAL= new RoomDAL();
-            return roomDAL.GetByMinCapacity(minCapacity).Select((room)=>Convert(room)).ToList();
+            return _mapper.Map<List<RoomDTO>>(roomDAL.GetByMinCapacity(minCapacity));
         }
     }
 }
