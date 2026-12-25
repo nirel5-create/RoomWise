@@ -66,7 +66,7 @@ export default function RoomsPage() {
                 <ConfirmDialog
                     message={t("deleteRoomConfirm", { roomName: roomToDelete.roomName })}
                     onCancel={() => setRoomToDelete(null)}
-                    onConfirm={() => deleteMutation.mutate(roomToDelete.id)}
+                    onConfirm={() => deleteMutation.mutate(roomToDelete.roomId)}
                 />
             )}
         </div>

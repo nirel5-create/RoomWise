@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\RoomWise.DAL\RoomWise.DAL.csproj" />
+    <ProjectReference Include="..\RoomWise.DTO\RoomWise.DTO.csproj" />
     <ProjectReference Include="..\RoomWise.Entities\RoomWise.Entities.csproj" />
   </ItemGroup>
 

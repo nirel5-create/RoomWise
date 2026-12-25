@@ -16,7 +16,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\RoomWise.BL\RoomWise.BL.csproj" />
-	  <ProjectReference Include="..\RoomWise.Entities\RoomWise.Entities.csproj" />
+	  <ProjectReference Include="..\RoomWise.DTO\RoomWise.DTO.csproj" />
 	</ItemGroup>
 
 </Project>

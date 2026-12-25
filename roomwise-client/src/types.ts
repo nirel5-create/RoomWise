@@ -1,5 +1,5 @@
 export type Room = {
-    id: number;
+    roomId: number;
     capacity: number;
     roomName: string;
     roomType: string;

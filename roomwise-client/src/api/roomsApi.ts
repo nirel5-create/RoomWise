@@ -38,5 +38,5 @@ export const getRoomsByMinCapacity = (minCapacity: number) =>
     request<Room[]>(`${BASE_URL}/capacity/${minCapacity}`);
 export const addRoom = (room: Room) => request<Room>(BASE_URL, jsonOptions("POST", room));
 export const updateRoom = (room: Room) =>
-    request<void>(`${BASE_URL}/${room.id}`, jsonOptions("PUT", room));
+    request<void>(`${BASE_URL}/${room.roomId}`, jsonOptions("PUT", room));
 export const deleteRoom = (id: number) => request<void>(`${BASE_URL}/${id}`, { method: "DELETE" });

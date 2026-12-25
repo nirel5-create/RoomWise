@@ -1,9 +1,9 @@
 import type { Room, Group, Lesson } from "./types";
 
 export const rooms: Room[] = [
-    { id: 1, capacity: 20, roomName: "C101", roomType: "Computers", floor: 1, },
-    { id: 2, capacity: 40, roomName: "G1", roomType: "Gym", floor: 2 },
-    { id: 3, capacity: 50, roomName: "A1", roomType: "Classroom", floor: 3 }
+    { roomId: 1, capacity: 20, roomName: "C101", roomType: "Computers", floor: 1, },
+    { roomId: 2, capacity: 40, roomName: "G1", roomType: "Gym", floor: 2 },
+    { roomId: 3, capacity: 50, roomName: "A1", roomType: "Classroom", floor: 3 }
 ];
 
 export const groups: Group[] = [

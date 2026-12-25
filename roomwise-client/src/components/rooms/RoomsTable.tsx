@@ -24,7 +24,7 @@ export default function RoomsTable({ rooms, onDelete }: RoomsTableProps) {
             </thead>
             <tbody>
                 {rooms.map(room => (
-                    <tr key={room.id} className="border-t border-zinc-100">
+                    <tr key={room.roomId} className="border-t border-zinc-100">
                         <td className="px-4 py-3 font-bold">{room.roomName}</td>
                         <td className="px-4 py-3">{t(`roomTypes.${room.roomType}`)}</td>
                         <td className="px-4 py-3">{room.capacity}</td>
@@ -32,7 +32,7 @@ export default function RoomsTable({ rooms, onDelete }: RoomsTableProps) {
                         <td className="px-4 py-3">
                             <div className="flex justify-end gap-1">
                                 <Link
-                                    to={`/rooms/${room.id}/edit`}
+                                    to={`/rooms/${room.roomId}/edit`}
                                     aria-label={t("edit")}
                                     className="rounded-lg p-2 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900"
                                 >

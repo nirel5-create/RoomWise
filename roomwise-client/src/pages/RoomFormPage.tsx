@@ -52,10 +52,10 @@ export default function RoomFormPage() {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        saveMutation.mutate({ id: Number(id ?? 0), roomName, capacity, floor, roomType });
+        saveMutation.mutate({ roomId: Number(id ?? 0), roomName, capacity, floor, roomType });
     };
 
-    const previewRoom: Room = { id: 0, roomName, capacity, floor, roomType };
+    const previewRoom: Room = { roomId: 0, roomName, capacity, floor, roomType };
 
     return (<div className="min-h-screen bg-zinc-50 text-zinc-900">
         <Header>

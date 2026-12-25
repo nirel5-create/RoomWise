@@ -1,4 +1,5 @@
 ﻿using RoomWise.DAL;
+using RoomWise.DTO;
 using RoomWise.Entities;
 using System;
 using System.Collections.Generic;
@@ -8,10 +9,34 @@ using System.Threading.Tasks;
 
 namespace RoomWise.BL
 {
-    public class RoomBL:ICRUD<Room>
+    public class RoomBL:ICRUD<RoomDTO>
     {
-        public OperationResult AddNew(Room entity)
+        private RoomDTO Convert (Room room)
         {
+            return new RoomDTO
+            {
+                RoomId = room.Id,
+                Capacity = room.Capacity,
+                RoomName = room.RoomName,
+                RoomType = (RoomTypeDTO)room.RoomType,
+                Floor = room.Floor,
+            };
+        }
+        private Room Convert (RoomDTO room)
+        {
+            return new Room
+            {
+                Id = room.RoomId,
+                Capacity = room.Capacity,
+                RoomName = room.RoomName,
+                RoomType = (RoomType)room.RoomType,
+                Floor = room.Floor,
+            };
+        }
+        public OperationResult AddNew(RoomDTO dto)
+        {
+            Room entity = Convert(dto);
+
             if (!IsValid(entity))
                 return OperationResult.Invalid;
             RoomDAL roomDAL = new RoomDAL();
@@ -34,20 +59,26 @@ namespace RoomWise.BL
             return OperationResult.Success;
         }
 
-        public Room Get(int id)
+        public RoomDTO Get(int id)
         {
             RoomDAL roomDAL = new RoomDAL();
-            return roomDAL.Get(id);
+            Room room = roomDAL.Get(id);
+            if (room == null)
+            {
+                return null;
+            }
+            return Convert(room);
         }
 
-        public List<Room> GetAll()
+        public List<RoomDTO> GetAll()
         {
             RoomDAL roomDAL = new RoomDAL();
-            return roomDAL.GetAll();
+            return roomDAL.GetAll().Select((room) => Convert(room)).ToList();
         }
 
-        public OperationResult Update(Room entity)
+        public OperationResult Update(RoomDTO dto)
         {
+            Room entity = Convert(dto);
             if (!IsValid(entity))
             {
                 return OperationResult.Invalid;
@@ -72,10 +103,10 @@ namespace RoomWise.BL
             return true;
         }
 
-        public List<Room> GetByMinCapacity(int minCapacity)
+        public List<RoomDTO> GetByMinCapacity(int minCapacity)
         {
             RoomDAL roomDAL= new RoomDAL();
-            return roomDAL.GetByMinCapacity(minCapacity);
+            return roomDAL.GetByMinCapacity(minCapacity).Select((room)=>Convert(room)).ToList();
         }
     }
 }

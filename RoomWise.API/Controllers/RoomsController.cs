@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using RoomWise.BL;
-using RoomWise.Entities;
+using RoomWise.DTO;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -15,7 +15,7 @@ namespace RoomWise.API.Controllers
 
         // GET: api/<RoomsController>
         [HttpGet]
-        public ActionResult<List<Room>> Get()
+        public ActionResult<List<RoomDTO>> Get()
         {
             try
             {
@@ -31,12 +31,12 @@ namespace RoomWise.API.Controllers
 
         // GET api/<RoomsController>/5
         [HttpGet("{id}")]
-        public ActionResult<Room> Get(int id)
+        public ActionResult<RoomDTO> Get(int id)
         {
             try
             {
                 RoomBL roomBL = new RoomBL();
-                Room room = roomBL.Get(id);
+                RoomDTO room = roomBL.Get(id);
                 if (room == null)
                 {
                     return NotFound($"Room {id} was not found");
@@ -53,7 +53,7 @@ namespace RoomWise.API.Controllers
         }
 
         [HttpGet("capacity/{minCapacity}")]
-        public ActionResult<List<Room>> GetByMinCapacity(int minCapacity)
+        public ActionResult<List<RoomDTO>> GetByMinCapacity(int minCapacity)
         {
             try
             {
@@ -68,14 +68,14 @@ namespace RoomWise.API.Controllers
 
         // POST api/<RoomsController>
         [HttpPost]
-        public ActionResult<Room> Post([FromBody] Room room)
+        public ActionResult<RoomDTO> Post([FromBody] RoomDTO room)
         {
             try
             {
                 RoomBL roomBL = new RoomBL();
                 if (roomBL.AddNew(room) == OperationResult.Invalid)
                     return BadRequest(InvalidRoomMessage);
-                return CreatedAtAction(nameof(Get), new { id = room.Id }, room);
+                return CreatedAtAction(nameof(Get), new { id = room.RoomId }, room);
             }
             catch (Exception)
             {
@@ -85,18 +85,18 @@ namespace RoomWise.API.Controllers
 
         // PUT api/<RoomsController>/5
         [HttpPut("{id}")]
-        public ActionResult Put([FromRoute] int id, [FromBody] Room updatedRoom)
+        public ActionResult Put([FromRoute] int id, [FromBody] RoomDTO updatedRoom)
         {
             try
             {
-                updatedRoom.Id = id;
+                updatedRoom.RoomId = id;
                 RoomBL roomBL = new RoomBL();
                 OperationResult updateRoom = roomBL.Update(updatedRoom);
                 if (updateRoom == OperationResult.Invalid)
                     return BadRequest(InvalidRoomMessage);
 
                 if (updateRoom == OperationResult.NotFound)
-                    return NotFound($"Room {updatedRoom.Id} was not found");
+                    return NotFound($"Room {updatedRoom.RoomId} was not found");
 
                 return NoContent();
             }

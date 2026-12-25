@@ -15,11 +15,11 @@ export default function RoomList({ availableRooms, chosenRoom, onChooseRoom }: R
     return (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {availableRooms.map(room => {
-                const isChosen = room.id === chosenRoom?.id;
+                const isChosen = room.roomId === chosenRoom?.roomId;
 
                 return (
                     <button
-                        key={room.id}
+                        key={room.roomId}
                         type="button"
                         onClick={() => onChooseRoom(room)}
                         className="text-start"
