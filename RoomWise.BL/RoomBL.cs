@@ -27,6 +27,7 @@ namespace RoomWise.BL
                 return OperationResult.Invalid;
             RoomDAL roomDAL = new RoomDAL();
             roomDAL.AddNew(entity);
+            dto.RoomId = entity.Id;
             return OperationResult.Success;
         }
 
