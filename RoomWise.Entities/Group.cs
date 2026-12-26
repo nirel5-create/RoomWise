@@ -14,5 +14,6 @@ namespace RoomWise.Entities
         [MaxLength(50)]
         public string GroupName { get; set; }
         public int StudentCount { get; set; }
+        public virtual List<Lesson> Lessons { get; set; } = new List<Lesson>();
     }
 }
