@@ -56,5 +56,21 @@
     "Computers": "Computer lab",
     "Gym": "Gym",
     "Classroom": "Classroom"
-  }
+  },
+  "groupsTitle": "Group management",
+  "groupsSubtitle": "Add, edit and delete study groups.",
+  "groupName": "Group name",
+  "studentCount": "Students",
+  "lessonsCount": "Lessons",
+  "addGroup": "Add group",
+  "editGroup": "Edit group",
+  "groupFormSubtitle": "Fill in the group details.",
+  "deleteGroupConfirm": "Delete group {{groupName}}?",
+  "loadingGroups": "Loading groups...",
+  "loadGroupsError": "Couldn't load groups. Please try again later.",
+  "loadingGroup": "Loading group...",
+  "loadGroupError": "Couldn't load the group.",
+  "groupHasLessons": "Groups with lessons can't be deleted.",
+  "groupNotFound": "Group not found.",
+  "deleteGroupError": "The group couldn't be deleted. Please try again in a few moments."
 }

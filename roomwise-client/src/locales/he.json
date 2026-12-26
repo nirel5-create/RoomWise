@@ -56,5 +56,21 @@
     "Computers": "חדר מחשבים",
     "Gym": "אולם ספורט",
     "Classroom": "כיתה"
-  }
+  },
+  "groupsTitle": "ניהול קבוצות",
+  "groupsSubtitle": "הוספה, עריכה ומחיקה של קבוצות הלימוד.",
+  "groupName": "שם הקבוצה",
+  "studentCount": "מספר תלמידים",
+  "lessonsCount": "שיעורים",
+  "addGroup": "הוספת קבוצה",
+  "editGroup": "עריכת קבוצה",
+  "groupFormSubtitle": "מלאו את פרטי הקבוצה.",
+  "deleteGroupConfirm": "למחוק את קבוצה {{groupName}}?",
+  "loadingGroups": "טוען קבוצות...",
+  "loadGroupsError": "לא הצלחנו לטעון את הקבוצות. נסו שוב מאוחר יותר.",
+  "loadingGroup": "טוען קבוצה...",
+  "loadGroupError": "לא הצלחנו לטעון את הקבוצה.",
+  "groupHasLessons": "לא ניתן למחוק קבוצה שיש לה שיעורים.",
+  "groupNotFound": "הקבוצה לא נמצאה.",
+  "deleteGroupError": "מחיקת הקבוצה נכשלה. נסו שוב בעוד כמה רגעים."
 }

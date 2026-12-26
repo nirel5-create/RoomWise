@@ -7,9 +7,9 @@ export const rooms: Room[] = [
 ];
 
 export const groups: Group[] = [
-    { id: 1, groupName: "SWE", studentCount: 6 },
-    { id: 2, groupName: "PE", studentCount: 10 },
-    { id: 3, groupName: "E", studentCount: 20 }
+    { groupId: 1, groupName: "SWE", studentCount: 6 },
+    { groupId: 2, groupName: "PE", studentCount: 10 },
+    { groupId: 3, groupName: "E", studentCount: 20 }
 ];
 
 export const lessons: Lesson[] = [

@@ -7,9 +7,10 @@ export type Room = {
     bookingsCount?: number;
 };
 export type Group = {
-    id: number;
+    groupId: number;
     groupName: string;
     studentCount: number;
+    lessonsCount?: number;
 };
 export type Lesson = {
     id: number;

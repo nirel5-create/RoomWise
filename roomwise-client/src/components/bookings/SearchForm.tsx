@@ -18,7 +18,7 @@ export default function SearchForm({ lessons, groups, onSearch }: SearchFormProp
     const [errorMessage, setErrorMessage] = useState("");
 
     const selectedLesson = lessons.find(l => l.id === lessonId);
-    const selectedGroup = groups.find(g => g.id === selectedLesson?.groupId);
+    const selectedGroup = groups.find(g => g.groupId === selectedLesson?.groupId);
 
     const today = new Date().toLocaleDateString("en-CA");
 

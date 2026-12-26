@@ -17,7 +17,7 @@ export default function BookingPage() {
 
     const handleSearch = async (criteria: SearchCriteria) => {
         const lesson = lessons.find(l => l.id === criteria.lessonId);
-        const group = groups.find(g => g.id === lesson?.groupId);
+        const group = groups.find(g => g.groupId === lesson?.groupId);
         const minCapacity = group?.studentCount ?? 0;
 
         // Ask the server only for rooms big enough for the whole group

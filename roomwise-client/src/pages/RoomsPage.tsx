@@ -6,7 +6,8 @@ import { Plus } from "lucide-react";
 import { useState } from "react";
 import ConfirmDialog from "../components/shared/ConfirmDialog";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ApiError, deleteRoom, getRooms } from "../api/roomsApi";
+import { ApiError } from "../api/http";
+import { deleteRoom, getRooms } from "../api/roomsApi";
 import type { Room } from "../types";
 
 export default function RoomsPage() {
