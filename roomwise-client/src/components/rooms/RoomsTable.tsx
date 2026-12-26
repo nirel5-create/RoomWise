@@ -19,6 +19,7 @@ export default function RoomsTable({ rooms, onDelete }: RoomsTableProps) {
                     <th className="px-4 py-3 text-start">{t("roomType")}</th>
                     <th className="px-4 py-3 text-start">{t("capacity")}</th>
                     <th className="px-4 py-3 text-start">{t("floor")}</th>
+                    <th className="px-4 py-3 text-start">{t("bookingsCount")}</th>
                     <th className="px-4 py-3 text-end">{t("actions")}</th>
                 </tr>
             </thead>
@@ -29,6 +30,7 @@ export default function RoomsTable({ rooms, onDelete }: RoomsTableProps) {
                         <td className="px-4 py-3">{t(`roomTypes.${room.roomType}`)}</td>
                         <td className="px-4 py-3">{room.capacity}</td>
                         <td className="px-4 py-3">{room.floor}</td>
+                        <td className="px-4 py-3">{room.bookingsCount}</td>
                         <td className="px-4 py-3">
                             <div className="flex justify-end gap-1">
                                 <Link

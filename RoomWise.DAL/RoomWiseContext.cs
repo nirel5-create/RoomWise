@@ -24,7 +24,7 @@ namespace RoomWise.DAL
         {
             modelBuilder.Entity<Booking>()
             .HasOne(b => b.Room)
-             .WithMany()
+             .WithMany(r => r.Bookings)
              .HasForeignKey(b => b.RoomId)
              .OnDelete(DeleteBehavior.Restrict);
 

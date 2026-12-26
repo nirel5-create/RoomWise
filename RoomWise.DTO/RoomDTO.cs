@@ -13,5 +13,6 @@ namespace RoomWise.DTO
         public string RoomName { get; set; }
         public RoomTypeDTO RoomType { get; set; }
         public int Floor { get; set; }
+        public int BookingsCount { get; set; }
     }
 }

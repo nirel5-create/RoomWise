@@ -17,5 +17,7 @@ namespace RoomWise.Entities
         public string RoomName { get; set; }
         public RoomType RoomType { get; set; }
         public int Floor { get; set; }
+
+        public virtual List<Booking> Bookings { get; set; } = new List<Booking>();
     }
 }

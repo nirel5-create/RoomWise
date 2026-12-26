@@ -16,6 +16,7 @@ namespace RoomWise.BL
         {
             cfg.CreateMap<Room, RoomDTO>()
                 .ForMember(dest => dest.RoomId, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.BookingsCount, opt => opt.MapFrom(src => src.Bookings.Count()))
                 .ReverseMap();
         }).CreateMapper();
         public OperationResult AddNew(RoomDTO dto)

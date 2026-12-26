@@ -1,4 +1,5 @@
 ﻿using RoomWise.Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,14 +39,14 @@ namespace RoomWise.DAL
         public Room Get(int id)
         {
             using RoomWiseContext context = new RoomWiseContext();
-            Room room = context.Rooms.Find(id);
+            Room room = context.Rooms.Include(r => r.Bookings).FirstOrDefault(r => r.Id == id);
             return room;
         }
 
         public List<Room> GetAll()
         {
             using RoomWiseContext context = new RoomWiseContext();
-            List<Room> rooms = context.Rooms.ToList();
+            List<Room> rooms = context.Rooms.Include(r => r.Bookings).ToList();
             return rooms;
 
         }
@@ -69,7 +70,7 @@ namespace RoomWise.DAL
         public List<Room> GetByMinCapacity(int minCapacity)
         {
             using RoomWiseContext context = new RoomWiseContext();
-            List<Room> roomsWithMinCapacity = context.Rooms.Where(r => r.Capacity >= minCapacity).ToList();
+            List<Room> roomsWithMinCapacity = context.Rooms.Include(r => r.Bookings).Where(r => r.Capacity >= minCapacity).ToList();
             return roomsWithMinCapacity;
         }
 

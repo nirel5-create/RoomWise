@@ -51,6 +51,7 @@
   "roomHasBookings": "Rooms with bookings can't be deleted.",
   "roomNotFound": "Room not found.",
   "deleteRoomError": "The room couldn't be deleted. Please try again in a few moments.",
+  "bookingsCount": "Bookings",
   "roomTypes": {
     "Computers": "Computer lab",
     "Gym": "Gym",

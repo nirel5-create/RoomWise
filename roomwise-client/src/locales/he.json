@@ -51,6 +51,7 @@
   "roomHasBookings": "לא ניתן למחוק חדר בעל הזמנות.",
   "roomNotFound": "החדר לא נמצא.",
   "deleteRoomError": "מחיקת החדר נכשלה. נסו שוב בעוד כמה רגעים.",
+  "bookingsCount": "הזמנות",
   "roomTypes": {
     "Computers": "חדר מחשבים",
     "Gym": "אולם ספורט",

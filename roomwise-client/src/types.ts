@@ -4,6 +4,7 @@ export type Room = {
     roomName: string;
     roomType: string;
     floor: number;
+    bookingsCount?: number;
 };
 export type Group = {
     id: number;
