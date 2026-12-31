@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RoomWise.DAL", "RoomWise.DA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RoomWise.DTO", "RoomWise.DTO\RoomWise.DTO.csproj", "{4DF33CFB-DC39-4928-AA48-E5B3536A3F9A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RoomWise.Tests", "RoomWise.Tests\RoomWise.Tests.csproj", "{A55105C6-83A6-4A73-AB92-EA9586C53CD7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{4DF33CFB-DC39-4928-AA48-E5B3536A3F9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4DF33CFB-DC39-4928-AA48-E5B3536A3F9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4DF33CFB-DC39-4928-AA48-E5B3536A3F9A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A55105C6-83A6-4A73-AB92-EA9586C53CD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A55105C6-83A6-4A73-AB92-EA9586C53CD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A55105C6-83A6-4A73-AB92-EA9586C53CD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A55105C6-83A6-4A73-AB92-EA9586C53CD7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
