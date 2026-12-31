@@ -1,14 +1,13 @@
 import { useTranslation } from "react-i18next";
 import Header from "../components/shared/Header";
 import { useEffect, useState } from "react";
-import { roomTypes } from "../mockData";
 import { Link, useNavigate, useParams } from "react-router";
 import FormField from "../components/shared/FormField";
 import { DoorOpen, Layers, Shapes, Users } from "lucide-react";
 import type { Room } from "../types";
 import RoomCard from "../components/shared/RoomCard";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { addRoom, getRoom, updateRoom } from "../api/roomsApi";
+import { addRoom, getRoom, getRoomTypes, updateRoom } from "../api/roomsApi";
 
 export default function RoomFormPage() {
     const { id } = useParams();
@@ -18,7 +17,11 @@ export default function RoomFormPage() {
         queryFn: () => getRoom(Number(id)),
         enabled: isEdit,
     });
-
+    const { data: roomTypes = [] } = useQuery({
+        queryKey: ["roomTypes"],
+        queryFn: getRoomTypes,
+        staleTime: Infinity,
+    });
     const { t } = useTranslation();
     const [roomName, setRoomName] = useState("");
     const [capacity, setCapacity] = useState(0);

@@ -11,3 +11,4 @@ export const addRoom = (room: Room) => request<Room>(BASE_URL, jsonOptions("POST
 export const updateRoom = (room: Room) =>
     request<void>(`${BASE_URL}/${room.roomId}`, jsonOptions("PUT", room));
 export const deleteRoom = (id: number) => request<void>(`${BASE_URL}/${id}`, { method: "DELETE" });
+export const getRoomTypes = () => request<string[]>(`${BASE_URL}/types`);

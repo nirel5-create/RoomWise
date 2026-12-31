@@ -129,5 +129,20 @@ namespace RoomWise.API.Controllers
                 return StatusCode(500, "Failed to delete room");
             }
         }
+
+        // GET api/Rooms/types
+        [HttpGet("types")]
+        public ActionResult<List<RoomTypeDTO>> GetRoomTypes()
+        {
+            try
+            {
+                RoomBL roomBL = new RoomBL();
+                return roomBL.GetRoomTypes();
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Failed to load room types");
+            }
+        }
     }
 }

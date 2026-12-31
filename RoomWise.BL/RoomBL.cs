@@ -91,5 +91,9 @@ namespace RoomWise.BL
             RoomDAL roomDAL= new RoomDAL();
             return _mapper.Map<List<RoomDTO>>(roomDAL.GetByMinCapacity(minCapacity));
         }
+        public List<RoomTypeDTO> GetRoomTypes()
+        {
+            return Enum.GetValues<RoomTypeDTO>().ToList();
+        }
     }
 }
