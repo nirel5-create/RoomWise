@@ -72,5 +72,6 @@
   "loadGroupError": "לא הצלחנו לטעון את הקבוצה.",
   "groupHasLessons": "לא ניתן למחוק קבוצה שיש לה שיעורים.",
   "groupNotFound": "הקבוצה לא נמצאה.",
-  "deleteGroupError": "מחיקת הקבוצה נכשלה. נסו שוב בעוד כמה רגעים."
+  "deleteGroupError": "מחיקת הקבוצה נכשלה. נסו שוב בעוד כמה רגעים.",
+  "loadLessonsError": "טעינת השיעורים נכשלה"
 }

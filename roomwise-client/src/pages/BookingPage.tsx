@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Room, SearchCriteria } from "../types";
-import { lessons, groups } from "../mockData";
+import { useQuery } from "@tanstack/react-query";
+import { getLessons } from "../api/lessonsApi";
 import { getRoomsByMinCapacity } from "../api/roomsApi";
 import SearchForm from "../components/bookings/SearchForm";
 import RoomList from "../components/bookings/RoomList";
@@ -14,17 +15,19 @@ export default function BookingPage() {
     const [availableRooms, setAvailableRooms] = useState<Room[]>([]);
     const [chosenRoom, setChosenRoom] = useState<Room | null>(null);
     const [searchCriteria, setSearchCriteria] = useState<SearchCriteria | null>(null);
+    const { data: lessons = [], isError } = useQuery({
+        queryKey: ["lessons"],
+        queryFn: getLessons,
+        staleTime: 5 * 60 * 1000,
+    });
 
     const handleSearch = async (criteria: SearchCriteria) => {
-        const lesson = lessons.find(l => l.id === criteria.lessonId);
-        const group = groups.find(g => g.groupId === lesson?.groupId);
-        const minCapacity = group?.studentCount ?? 0;
-
-        // Ask the server only for rooms big enough for the whole group
-        const rooms = await getRoomsByMinCapacity(minCapacity);
+        const lesson = lessons.find(l => l.lessonId === criteria.lessonId);
+        if (!lesson) return;
+        const rooms = await getRoomsByMinCapacity(lesson.studentCount)
 
         setSearchCriteria(criteria);
-        setAvailableRooms(rooms.filter(r => r.roomType === lesson?.requiredRoomType));
+        setAvailableRooms(rooms.filter(r => r.roomType === lesson.requiredRoomType));
         setChosenRoom(null);
     };
 
@@ -44,7 +47,8 @@ export default function BookingPage() {
             </Header>
 
             <main className="mx-auto -mt-12 max-w-5xl px-4 pb-10 md:px-6">
-                <SearchForm lessons={lessons} groups={groups} onSearch={handleSearch} />
+                <SearchForm lessons={lessons} onSearch={handleSearch} />
+                {isError && <p className="mt-4 text-red-600">{t("loadLessonsError")}</p>}
                 {availableRooms.length === 0 && <HowItWorks />}
 
                 {availableRooms.length > 0 && (

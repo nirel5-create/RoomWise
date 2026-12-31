@@ -13,10 +13,11 @@ export type Group = {
     lessonsCount?: number;
 };
 export type Lesson = {
-    id: number;
+    lessonId: number;
     lessonName: string;
-    groupId: number;
     requiredRoomType: string;
+    groupName: string;
+    studentCount: number;
 };
 export type Booking = {
     id: number;

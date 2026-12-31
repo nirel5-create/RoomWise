@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
-import type { Lesson, Group, SearchCriteria } from "../../types";
+import type { Lesson, SearchCriteria } from "../../types";
 
 type SearchFormProps = {
     lessons: Lesson[];
-    groups: Group[];
     onSearch: (criteria: SearchCriteria) => void;
 };
 
-export default function SearchForm({ lessons, groups, onSearch }: SearchFormProps) {
+export default function SearchForm({ lessons, onSearch }: SearchFormProps) {
     const { t } = useTranslation();
     const [lessonId, setLessonId] = useState<number | null>(null);
     const [date, setDate] = useState<string>("");
@@ -17,8 +16,7 @@ export default function SearchForm({ lessons, groups, onSearch }: SearchFormProp
     const [endTime, setEndTime] = useState<string>("");
     const [errorMessage, setErrorMessage] = useState("");
 
-    const selectedLesson = lessons.find(l => l.id === lessonId);
-    const selectedGroup = groups.find(g => g.groupId === selectedLesson?.groupId);
+    const selectedLesson = lessons.find(l => l.lessonId === lessonId);
 
     const today = new Date().toLocaleDateString("en-CA");
 
@@ -63,7 +61,7 @@ export default function SearchForm({ lessons, groups, onSearch }: SearchFormProp
                     >
                         <option value="" disabled>{t("chooseLesson")}</option>
                         {lessons.map(lesson => (
-                            <option key={lesson.id} value={lesson.id}>{`\u2068${lesson.lessonName}\u2069`}</option>
+                            <option key={lesson.lessonId} value={lesson.lessonId}>{`\u2068${lesson.lessonName}\u2069`}</option>
                         ))}
                     </select>
                 </label>
@@ -110,10 +108,9 @@ export default function SearchForm({ lessons, groups, onSearch }: SearchFormProp
                     {t("search")}
                 </button>
             </div>
-
-            {selectedLesson && selectedGroup && (
+            {selectedLesson && (
                 <p className="mt-2 border-t border-zinc-100 px-3 pt-2 text-sm text-zinc-500">
-                    {t("group")}: {selectedGroup.groupName} · {t("groupSize")}: {selectedGroup.studentCount} · {t("roomType")}: {t(`roomTypes.${selectedLesson.requiredRoomType}`)}
+                    {t("group")}: {selectedLesson.groupName} · {t("groupSize")}: {selectedLesson.studentCount} · {t("roomType")}: {t(`roomTypes.${selectedLesson.requiredRoomType}`)}
                 </p>
             )}
 

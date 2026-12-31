@@ -72,5 +72,6 @@
   "loadGroupError": "Couldn't load the group.",
   "groupHasLessons": "Groups with lessons can't be deleted.",
   "groupNotFound": "Group not found.",
-  "deleteGroupError": "The group couldn't be deleted. Please try again in a few moments."
+  "deleteGroupError": "The group couldn't be deleted. Please try again in a few moments.",
+  "loadLessonsError": "Failed to load lessons"
 }
