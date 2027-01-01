@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 import type { Lesson, SearchCriteria } from "../../types";
+import { toIsoDate } from "../../utils/formatDate";
 
 type SearchFormProps = {
     lessons: Lesson[];
@@ -18,7 +19,7 @@ export default function SearchForm({ lessons, onSearch }: SearchFormProps) {
 
     const selectedLesson = lessons.find(l => l.lessonId === lessonId);
 
-    const today = new Date().toLocaleDateString("en-CA");
+    const today = toIsoDate(new Date());
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();

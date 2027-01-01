@@ -4,6 +4,7 @@ import RoomsPage from './pages/RoomsPage'
 import RoomFormPage from './pages/RoomFormPage'
 import GroupsPage from './pages/GroupsPage'
 import GroupFormPage from './pages/GroupFormPage'
+import BookingsPage from './pages/BookingsPage'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <Route path="/groups" element={<GroupsPage />} />
       <Route path="/groups/new" element={<GroupFormPage />} />
       <Route path="/groups/:id/edit" element={<GroupFormPage />} />
+      <Route path="/bookings" element={<BookingsPage />} />
     </Routes>
 
   )
