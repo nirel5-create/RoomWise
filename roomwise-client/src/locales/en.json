@@ -77,9 +77,17 @@
   "roomTaken": "This room is already booked at that time. Please choose another room or time.",
   "bookingError": "The booking couldn't be saved. Please try again in a few moments.",
   "bookingsTitle": "Bookings",
-  "bookingsSubtitle": "All bookings by week.",
   "previousWeek": "Previous week",
   "nextWeek": "Next week",
   "loadingBookings": "Loading bookings...",
-  "loadBookingsError": "Couldn't load bookings. Please try again later."
+  "loadBookingsError": "Couldn't load bookings. Please try again later.",
+  "navBook": "Book a room",
+  "navBookings": "Bookings",
+  "navRooms": "Rooms",
+  "navGroups": "Groups",
+  "bookingsSubtitle": "All rooms and bookings, by week. Click a booking to view or delete it.",
+  "close": "Close",
+  "deleteBooking": "Delete booking",
+  "deleteBookingConfirm": "Delete the booking for room {{roomName}}?",
+  "deleteBookingError": "The booking couldn't be deleted. Please try again in a few moments."
 }

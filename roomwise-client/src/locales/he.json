@@ -77,9 +77,17 @@
   "roomTaken": "החדר כבר תפוס בשעות האלה. בחרו חדר או שעה אחרים.",
   "bookingError": "שמירת ההזמנה נכשלה. נסו שוב בעוד כמה רגעים.",
   "bookingsTitle": "לוח הזמנות",
-"bookingsSubtitle": "כל ההזמנות לפי שבוע.",
-"previousWeek": "שבוע קודם",
-"nextWeek": "שבוע הבא",
-"loadingBookings": "טוען הזמנות...",
-"loadBookingsError": "לא הצלחנו לטעון את ההזמנות. נסו שוב מאוחר יותר."
+  "previousWeek": "שבוע קודם",
+  "nextWeek": "שבוע הבא",
+  "loadingBookings": "טוען הזמנות...",
+  "loadBookingsError": "לא הצלחנו לטעון את ההזמנות. נסו שוב מאוחר יותר.",
+  "navBook": "הזמנת חדר",
+  "navBookings": "הזמנות",
+  "navRooms": "חדרים",
+  "navGroups": "קבוצות",
+  "bookingsSubtitle": "כל החדרים וההזמנות, לפי שבוע. לחצו על הזמנה לפרטים ולמחיקה.",
+  "close": "סגירה",
+  "deleteBooking": "מחיקת הזמנה",
+  "deleteBookingConfirm": "למחוק את ההזמנה של חדר {{roomName}}?",
+  "deleteBookingError": "מחיקת ההזמנה נכשלה. נסו שוב בעוד כמה רגעים."
 }
