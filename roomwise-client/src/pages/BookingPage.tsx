@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Room, SearchCriteria } from "../types";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { addBooking } from "../api/bookingsApi";
+import { ApiError } from "../api/http";
 import { getLessons } from "../api/lessonsApi";
 import { getRoomsByMinCapacity } from "../api/roomsApi";
 import SearchForm from "../components/bookings/SearchForm";
@@ -20,8 +22,20 @@ export default function BookingPage() {
         queryFn: getLessons,
         staleTime: 5 * 60 * 1000,
     });
+    const queryClient = useQueryClient();
+
+    const bookingMutation = useMutation({
+        mutationFn: addBooking,
+        onSuccess: () => {
+            // Both lists are now outdated: the bookings, and the bookings count of each room
+            queryClient.invalidateQueries({ queryKey: ["bookings"] });
+            queryClient.invalidateQueries({ queryKey: ["rooms"] });
+            setChosenRoom(null);
+        },
+    });
 
     const handleSearch = async (criteria: SearchCriteria) => {
+        bookingMutation.reset();
         const lesson = lessons.find(l => l.lessonId === criteria.lessonId);
         if (!lesson) return;
         const rooms = await getRoomsByMinCapacity(lesson.studentCount)
@@ -32,7 +46,22 @@ export default function BookingPage() {
     };
 
     const handleConfirmation = () => {
-        alert(t("bookingSaved"));
+        if (!chosenRoom || !searchCriteria) return;
+        const { lessonId, date, startTime, endTime } = searchCriteria;
+
+        bookingMutation.mutate({
+            bookingId: 0,
+            roomId: chosenRoom.roomId,
+            lessonId,
+            startTime: `${date}T${startTime}:00`,
+            endTime: `${date}T${endTime}:00`,
+        });
+    };
+
+    const getBookingErrorKey = (error: Error) => {
+        if (error instanceof ApiError && error.status === 409)
+            return "roomTaken"
+        return "bookingError";
     };
 
     return (
@@ -65,6 +94,8 @@ export default function BookingPage() {
                         <BookingConfirmation chosenRoom={chosenRoom} criteria={searchCriteria} onConfirmation={handleConfirmation} />
                     </div>
                 )}
+                {bookingMutation.isSuccess && <p className="mt-4 font-medium text-green-700">{t("bookingSaved")}</p>}
+                {bookingMutation.isError && <p className="mt-4 text-red-600">{t(getBookingErrorKey(bookingMutation.error))}</p>}
             </main>
         </div>
     );

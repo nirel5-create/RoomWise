@@ -20,11 +20,14 @@ export type Lesson = {
     studentCount: number;
 };
 export type Booking = {
-    id: number;
+    bookingId: number;
     roomId: number;
     lessonId: number;
     startTime: string;
     endTime: string;
+    roomName?: string;
+    lessonName?: string;
+    groupName?: string;
 };
 
 export type SearchCriteria = {

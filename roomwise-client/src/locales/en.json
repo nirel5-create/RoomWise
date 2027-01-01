@@ -73,5 +73,7 @@
   "groupHasLessons": "Groups with lessons can't be deleted.",
   "groupNotFound": "Group not found.",
   "deleteGroupError": "The group couldn't be deleted. Please try again in a few moments.",
-  "loadLessonsError": "Failed to load lessons"
+  "loadLessonsError": "Failed to load lessons",
+  "roomTaken": "This room is already booked at that time. Please choose another room or time.",
+"bookingError": "The booking couldn't be saved. Please try again in a few moments."
 }
